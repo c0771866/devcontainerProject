@@ -1,0 +1,16 @@
+{
+  "infrastructure": {
+    "aws": {
+      "servers": [
+        {
+          "key": "0f0acb68-729d-43f0-9ee6-71c7a0202ce9",
+          "variant": "t3-micro-ubuntu2404",
+          "instances": [1],
+          "ami_id": "ami-064e9f551eeaee19a",
+          "ssh_key_name": "ssh-key-dev",
+          "associate_public_ip_address": true
+        }
+      ]
+    }
+  }
+}

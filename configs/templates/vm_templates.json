@@ -1,0 +1,24 @@
+{
+  "t2-micro-al2023": {
+    "server_type": "App Server",
+    "internal_type": "GEN",
+    "roles": ["GEN"],
+    "instance_type": "t2.micro",
+    "is_windows": false,
+    "root_volume": {
+      "size_gb": 8,
+      "volume_type": "gp3"
+    }
+  },
+  "t3-micro-ubuntu2404": {
+    "server_type": "App Server",
+    "internal_type": "TOMCAT",
+    "roles": ["TOMCAT"],
+    "instance_type": "t3.micro",
+    "is_windows": false,
+    "root_volume": {
+      "size_gb": 8,
+      "volume_type": "gp3"
+    }
+  }
+}

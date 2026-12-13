@@ -1,0 +1,23 @@
+# OpenTofu working data and state
+**/.terraform/*
+**/.terragrunt-cache/*
+*.tfstate
+*.tfstate.*
+*.tfstate.backup
+crash.log
+crash.*.log
+
+# Local backend configuration
+backend.hcl
+
+# Local override files
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# CLI configs may contain credentials
+.tofurc
+tofurc
+.terraformrc
+terraform.rc
