@@ -3,7 +3,7 @@ include "root" {
 }
 
 terraform {
-  source = "../../../../modules/vm-stack"
+  source = "../../../../modules//vm-stack"
 }
 
 locals {

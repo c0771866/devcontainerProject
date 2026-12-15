@@ -28,6 +28,15 @@ locals {
   }
 }
 
+module "iam" {
+  source = "../iam"
+}
+
+resource "aws_iam_instance_profile" "ec2" {
+  name = "ec2-role-instance-profile"
+  role = module.iam.ec2_role_name
+}
+
 resource "aws_key_pair" "ssh" {
   for_each = local.ssh_key_names
 
@@ -43,7 +52,7 @@ resource "aws_instance" "this" {
   subnet_id                   = aws_subnet.public.id
   key_name                    = try(aws_key_pair.ssh[each.value.server.ssh_key_name].key_name, null)
   vpc_security_group_ids      = [aws_security_group.ssh.id]
-  iam_instance_profile        = each.value.server.iam_instance_profile
+  iam_instance_profile        = coalesce(each.value.server.iam_instance_profile, aws_iam_instance_profile.ec2.name)
   associate_public_ip_address = each.value.server.associate_public_ip_address
   monitoring                  = true
 
