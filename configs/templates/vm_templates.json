@@ -12,8 +12,8 @@
   },
   "t3-micro-ubuntu2404": {
     "server_type": "App Server",
-    "internal_type": "TOMCAT",
-    "roles": ["TOMCAT"],
+    "internal_type": "JENKINS",
+    "roles": ["JENKINS"],
     "instance_type": "t3.micro",
     "is_windows": false,
     "root_volume": {
