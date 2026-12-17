@@ -26,7 +26,6 @@ inputs = {
   availability_zone    = ""
   enable_ssm_endpoints = false
   ssh_source_cidr      = get_env("SSH_SOURCE_CIDR")
-  linux_user_data      = file("${get_terragrunt_dir()}/../../../../configs/scripts/linux/setup.sh")
   ssh_public_key = file("${local.ssh_key_dir}/${local.ssh_key_name}.pub")
   servers = [
     for server in local.resource_config.infrastructure.aws.servers :
