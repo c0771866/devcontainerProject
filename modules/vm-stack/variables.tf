@@ -57,6 +57,12 @@ variable "availability_zone" {
   default     = ""
 }
 
+variable "linux_user_data" {
+  description = "cloud-init user_data script"
+  type = string
+  default = null
+}
+
 variable "enable_ssm_endpoints" {
   description = "Create billable SSM interface endpoints."
   type        = bool
