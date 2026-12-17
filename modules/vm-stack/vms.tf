@@ -48,6 +48,7 @@ resource "aws_instance" "this" {
   for_each = local.instances
 
   ami                         = each.value.server.ami_id
+  user_data                   = each.value.server.template.is_windows ? null : var.linux_user_data
   instance_type               = each.value.server.template.instance_type
   subnet_id                   = aws_subnet.public.id
   key_name                    = try(aws_key_pair.ssh[each.value.server.ssh_key_name].key_name, null)
